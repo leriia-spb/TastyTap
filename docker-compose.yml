@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: preorder-db
+    environment:
+      POSTGRES_DB: preorder_db
+      POSTGRES_USER: preorder_user
+      POSTGRES_PASSWORD: fastfood_secure_2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docs/schema/preorder_schema.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - preorder-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U preorder_user -d preorder_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: preorder-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/preorder_db
+      SPRING_DATASOURCE_USERNAME: preorder_user
+      SPRING_DATASOURCE_PASSWORD: fastfood_secure_2024
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - preorder-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: preorder-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - preorder-network
+    restart: unless-stopped
+
+networks:
+  preorder-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

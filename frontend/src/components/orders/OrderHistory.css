@@ -1,0 +1,258 @@
+.order-history {
+  padding: 30px 0;
+}
+
+.page-title {
+  color: #FFD700;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: #2A2A2A;
+  border: 2px solid #FFD700;
+  border-radius: 10px;
+}
+
+.empty-state p {
+  font-size: 20px;
+  color: #CCCCCC;
+  margin-bottom: 20px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.order-card {
+  background: #2A2A2A;
+  border: 2px solid #FFD700;
+  border-radius: 12px;
+  padding: 30px;
+  transition: transform 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(255, 215, 0, 0.2);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #FFD700;
+}
+
+.order-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.order-info h3 {
+  margin: 0;
+  color: #FFD700;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.order-date {
+  color: #CCCCCC;
+  font-size: 16px;
+}
+
+.order-pickup-info {
+  background: #1A1A1A;
+  border: 2px solid #FFD700;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.pickup-label {
+  font-weight: 700;
+  color: #FFD700;
+  font-size: 18px;
+}
+
+.pickup-details {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.pickup-date {
+  font-weight: 700;
+  color: #FFFFFF;
+  font-size: 18px;
+}
+
+.pickup-time {
+  color: #CCCCCC;
+  font-size: 18px;
+}
+
+.order-items {
+  margin-bottom: 25px;
+}
+
+.order-items h4 {
+  margin: 0 0 20px 0;
+  color: #FFD700;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 20px;
+  padding: 15px;
+  background: #1A1A1A;
+  border: 1px solid #FFD700;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #FFFFFF;
+  font-size: 18px;
+}
+
+.item-quantity {
+  color: #CCCCCC;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.item-price {
+  font-weight: 700;
+  color: #FFD700;
+  min-width: 100px;
+  text-align: right;
+  font-size: 18px;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 2px solid #FFD700;
+}
+
+.order-total {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.total-amount {
+  color: #FFD700;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.status-history {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 2px solid #FFD700;
+}
+
+.status-history h4 {
+  margin: 0 0 20px 0;
+  color: #FFD700;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.history-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #1A1A1A;
+  border: 1px solid #FFD700;
+  border-radius: 8px;
+}
+
+.history-badge {
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #FFD700;
+  color: #000000;
+}
+
+.history-time {
+  color: #CCCCCC;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .order-pickup-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pickup-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .order-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .item-price {
+    text-align: left;
+  }
+
+  .order-footer {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .order-footer .btn {
+    width: 100%;
+  }
+
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
