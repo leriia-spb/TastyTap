@@ -14,12 +14,11 @@
 - **Безопасность**: JWT Authentication
 - **Контейнеризация**: Docker, Docker Compose
 - **CI/CD**: Jenkins
-- **Тестирование**: JUnit, Selenium WebDriver
 
 ## Структура проекта
 
 ```
-fastfood-preorder/
+TastyTap/
 ├── backend/                      # Spring Boot приложение
 ├── frontend/                     # React приложение
 ├── docs/                         # Документация
@@ -56,7 +55,7 @@ docker-compose logs -f
 **Приложение будет доступно:**
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:8080
-- **PostgreSQL**: localhost:5432 (пользователь: `postgres`, пароль: `postgres`)
+- **PostgreSQL**: localhost:5432 (база `preorder_db`, пользователь `preorder_user`, пароль `fastfood_secure_2024`)
 
 **Остановка приложения:**
 ```bash
@@ -75,18 +74,17 @@ docker-compose down -v
 Вам нужна запущенная база данных PostgreSQL. Можно использовать Docker:
 
 ```bash
-docker run --name fastfood-postgres \
-  -e POSTGRES_DB=fastfood_db \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=postgres \
+docker run --name preorder-db \
+  -e POSTGRES_DB=preorder_db \
+  -e POSTGRES_USER=preorder_user \
+  -e POSTGRES_PASSWORD=fastfood_secure_2024 \
   -p 5432:5432 \
+  -v ./docs/schema/preorder_schema.sql:/docker-entrypoint-initdb.d/init.sql \
   -d postgres:14
 ```
 
-Или установить PostgreSQL локально и создать базу данных:
-```sql
-CREATE DATABASE fastfood_db;
-```
+Или установить PostgreSQL локально: создать базу `preorder_db` и владельца `preorder_user` с паролем
+`fastfood_secure_2024`, применить `docs/schema/preorder_schema.sql`.
 
 #### Шаг 2: Запуск Backend
 
@@ -105,7 +103,7 @@ mvn spring-boot:run
 
 **Проверка работы:**
 ```bash
-curl http://localhost:8080/api/health
+curl http://localhost:8080/health
 ```
 
 #### Шаг 3: Запуск Frontend
@@ -137,33 +135,37 @@ REACT_APP_API_URL=http://localhost:8080
 #### Backend (`application.properties` в `backend/src/main/resources/`)
 ```properties
 # База данных
-spring.datasource.url=jdbc:postgresql://localhost:5432/fastfood_db
-spring.datasource.username=postgres
-spring.datasource.password=postgres
+spring.datasource.url=jdbc:postgresql://localhost:5432/preorder_db
+spring.datasource.username=preorder_user
+spring.datasource.password=fastfood_secure_2024
 
 # JWT
-jwt.secret=your-secret-key-here-change-in-production
-jwt.expiration=86400000
+app.jwt.secret=<ключ подписи токенов в Base64>
+app.jwt.expiration-ms=86400000
 
 # Hibernate
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
 
+В репозитории в `application.properties` лежат значения для локальной разработки. При развёртывании их переопределяют переменными окружения (`SPRING_DATASOURCE_PASSWORD`, `APP_JWT_SECRET`); для базы данных так сделано в `docker-compose.yml`.
+
 ### Первый запуск и тестовые данные
 
 При первом запуске приложение автоматически создаст:
 - Роли: GUEST, CUSTOMER, MANAGER, ADMIN
-- Тестового пользователя:
-  - Username: `user`
-  - Пароль: `password`
-  - Роль: CUSTOMER
+- Тестовых пользователей:
+
+  | Логин | Пароль | Роль |
+  |---|---|---|
+  | `user` | `password` | CUSTOMER |
+  | `customer` | `customer123` | CUSTOMER |
+  | `manager` | `manager123` | MANAGER, CUSTOMER |
+  | `admin` | `admin123` | ADMIN, CUSTOMER |
 - Категории меню: Бургеры, Пицца, Напитки, Десерты, Салаты, Комбо
 - Несколько тестовых позиций меню в каждой категории
 
-**Для входа в систему используйте:**
-1. Тестовый пользователь: username `user`, пароль `password`
-2. Или зарегистрируйте нового пользователя через форму регистрации
+**Для входа используйте любого из тестовых пользователей или зарегистрируйте нового.**
 
 ## Основные функции
 
@@ -204,11 +206,11 @@ spring.jpa.show-sql=true
 - **Security** - JWT аутентификация и авторизация
 
 #### Основные компоненты
-- `AuthController` - Регистрация и вход
-- `MenuController` - Управление меню
-- `OrderController` - Управление заказами
-- `ManagerController` - Панель менеджера
+- `AuthController` - Регистрация, вход, профиль
+- `MenuController` - Категории, блюда и свободные временные слоты
 - `HealthController` - Health check endpoint
+
+Сущности и репозитерии заказов (`PreOrder`, `OrderItem`, `OrderStatusHistory`) и экраны заказа и панели менеджера во фронтенде есть, REST-контроллеры для них в репозиторий не входят.
 
 ### Frontend (React)
 
@@ -263,6 +265,8 @@ spring.jpa.show-sql=true
 6. **Run Integration Tests** - Интеграционные тесты
 7. **Deploy to Staging** - Развертывание в staging (ветка develop)
 8. **Deploy to Production** - Развертывание в production (ветка main)
+
+Манифесты `k8s/`, к которым обращаются этапы деплоя, в репозиторий не входят.
 
 ## Документация
 
